@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NECTA-Style Quiz: Globalization | Tanzania Competency-Based Essays</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f2f5f0;
+      color: #1e2a1f;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.8rem;
+    }
+
+    /* Header */
+    .exam-header {
+      background: linear-gradient(135deg, #0b3b2f, #1a5a3a);
+      color: white;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .exam-header h1 {
+      font-size: 2.2rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .exam-header p {
+      margin-top: 0.6rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .necta-badge {
+      background: #e2a526;
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      color: #1e3a2f;
+    }
+
+    /* main grid: quiz + essays */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 2rem;
+    }
+
+    /* quiz panel */
+    .quiz-panel {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #dde8e0;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #cbe5cf;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .quiz-header h2 {
+      font-size: 1.7rem;
+      color: #1b4d2e;
+    }
+    .quiz-stats {
+      background: #eef3ea;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .questions-area {
+      max-height: 550px;
+      overflow-y: auto;
+      padding-right: 6px;
+      margin-bottom: 1.5rem;
+    }
+    .question-item {
+      background: #fefef9;
+      margin-bottom: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      border: 1px solid #e2eedf;
+      transition: 0.1s;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+      color: #1f3b2c;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f2f7f0;
+      padding: 0.4rem 0.9rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid #d2e3ce;
+      font-size: 0.9rem;
+    }
+    .option-label.selected {
+      background: #1f6e43;
+      color: white;
+      border-color: #0f4a2e;
+    }
+    input[type="radio"] {
+      accent-color: #1f6e43;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .feedback {
+      font-size: 0.75rem;
+      margin-top: 0.6rem;
+      padding-left: 0.2rem;
+      font-weight: 500;
+    }
+    .quiz-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #216e45;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button.reset-btn {
+      background: #b16224;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .result-score {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 1rem;
+      background: #eef3ea;
+      border-radius: 60px;
+      padding: 0.5rem;
+    }
+
+    /* Essays Panel */
+    .essays-panel {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #dde8e0;
+    }
+    .essays-panel h2 {
+      font-size: 1.7rem;
+      color: #1b4d2e;
+      border-left: 5px solid #e2a526;
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .essay-card {
+      background: #fefcf5;
+      border-radius: 1.2rem;
+      padding: 1.3rem;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #2e7d5e;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .essay-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #0b422f;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .essay-question {
+      font-weight: 600;
+      margin: 8px 0;
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+    .competency-tag {
+      background: #e3f0e0;
+      color: #1c573b;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 1rem;
+      border: 1px solid #cbdcc5;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: #fefef9;
+      resize: vertical;
+      margin-top: 0.6rem;
+    }
+    .essay-footer {
+      font-size: 0.7rem;
+      color: #6f8f67;
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: #dbead5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #5f7957;
+    }
+    @media (max-width: 860px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="exam-header">
+    <h1>📜 NECTA STYLE EXAMINATION <span>🌐 Globalization</span></h1>
+    <p>Advanced Level / CSEE — 20 multiple choice questions + 3 competency‑based essay questions</p>
+    <div class="necta-badge">🇹🇿 Aligned with Tanzanian Syllabus & Competence-Based Assessment</div>
+  </div>
+
+  <div class="two-columns">
+    <!-- LEFT: 20 NECTA MCQs -->
+    <div class="quiz-panel">
+      <div class="quiz-header">
+        <h2>📝 Section A: Multiple Choice (20 Marks)</h2>
+        <div class="quiz-stats" id="liveStat">0 / 20 answered</div>
+      </div>
+      <div class="questions-area" id="mcqContainer"></div>
+      <div class="quiz-buttons">
+        <button id="submitMcqBtn">✅ Submit Answers</button>
+        <button id="resetMcqBtn" class="reset-btn">🔄 Reset All</button>
+      </div>
+      <div id="mcqResult" class="result-score"></div>
+    </div>
+
+    <!-- RIGHT: 3 Competency-Based Essay Questions -->
+    <div class="essays-panel">
+      <h2>✍️ Section B: Essay Questions (Competency Based)</h2>
+      <p style="margin-bottom: 1rem; font-size: 0.85rem; color: #476b3c;">📌 Answer all questions. Demonstrate analytical, problem-solving & critical thinking skills.</p>
+      
+      <div class="essay-card">
+        <div class="essay-title"><span class="competency-tag">Competency: Critical Analysis</span> 📍 Question 1</div>
+        <div class="essay-question">“Globalization has widened the economic gap between urban and rural areas in Tanzania.” To what extent do you agree with this statement? Provide four points with real examples from the Tanzanian context.</div>
+        <textarea rows="3" placeholder="Write your answer here... (demonstrate understanding of inequality, FDI concentration, agriculture, digital divide, etc.)"></textarea>
+        <div class="essay-footer">🔍 Show evidence of cause-effect reasoning | 10 marks</div>
+      </div>
+
+      <div class="essay-card">
+        <div class="essay-title"><span class="competency-tag">Competency: Problem Solving & Decision Making</span> 💡 Question 2</div>
+        <div class="essay-question">As a Tanzanian policy advisor, propose three strategic measures that the government should take to ensure local industries benefit from globalization while minimizing job losses. Justify each measure using real economic integration frameworks (EAC, AfCFTA).</div>
+        <textarea rows="3" placeholder="Formulate actionable strategies... (e.g., value addition, technology hubs, SME support)."></textarea>
+        <div class="essay-footer">⚙️ Demonstrate application of policy & economic knowledge | 10 marks</div>
+      </div>
+
+      <div class="essay-card">
+        <div class="essay-title"><span class="competency-tag">Competency: Communication & Global Awareness</span> 🌍 Question 3</div>
+        <div class="essay-question">“Technology is a double-edged sword in the process of globalization.” Discuss using three advantages and two disadvantages specifically relevant to Tanzania’s education and health sectors. Provide concrete examples.</div>
+        <textarea rows="3" placeholder="Elaborate on e-learning, telemedicine, data privacy, infrastructure gaps & opportunities"></textarea>
+        <div class="essay-footer">📡 Show balanced argument and local illustrations | 10 marks</div>
+      </div>
+      <hr>
+      <div style="font-size: 0.8rem; background:#f4f9f1; padding: 8px; border-radius: 1rem;">
+        ⭐ <strong>Examiner tips:</strong> Use specific examples (M-Pesa, digital agriculture, EAC trade, Zanzibar blue economy). Essays assess competency — connect theory to Tanzanian realities.
+      </div>
+    </div>
+  </div>
+  <footer>© NECTA-style revision | 20 MCQ simulating past exam pattern + Essay based on competence curriculum</footer>
+</div>
+
+<script>
+  // ---------- 20 NECTA-STYLE GLOBALIZATION QUESTIONS (based on Tanzanian syllabus & exam trends) ----------
+  const questions = [
+    { text: "Which of the following best defines economic globalization?", options: ["Isolation of national markets", "Increased cross-border movement of goods, services, capital and labor", "Political union among nations", "Complete ban on foreign investment"], correct: 1 },
+    { text: "The concept of 'global village' is closely associated with:", options: ["McDonaldization", "Cultural homogenization due to digital connectivity", "Political alliances", "Trade protectionism"], correct: 1 },
+    { text: "One major impact of globalization on Tanzania’s agricultural sector is:", options: ["Increased subsistence farming only", "Exposure to international markets and agribusiness", "Complete removal of cash crops", "Decline of all exports"], correct: 1 },
+    { text: "The main objective of the East African Community (EAC) in the context of globalization is:", options: ["Establish a military alliance", "Promote regional economic integration and free movement", "Isolate members from global trade", "Create one political party"], correct: 1 },
+    { text: "Which of the following technological advances has MOST facilitated financial globalization in Tanzania?", options: ["Mobile money (M-Pesa, Tigo Pesa)", "Steam engine", "Telegraph", "Manual ledgers"], correct: 0 },
+    { text: "Multinational corporations (MNCs) investing in Tanzania often bring:", options: ["Only environmental harm", "Capital, technology, and employment opportunities", "No effect on local economy", "Decreased foreign exchange"], correct: 1 },
+    { text: "Which theory suggests that globalization leads to the dominance of Western culture worldwide?", options: ["Cultural imperialism", "Hybridization", "Glocalization", "Dependency theory only"], correct: 0 },
+    { text: "The African Continental Free Trade Area (AfCFTA) aims to:", options: ["Increase tariffs among African nations", "Create a single continental market for goods & services", "Limit movement of people", "Reduce technology transfer"], correct: 1 },
+    { text: "Which of the following is a challenge of globalization faced by developing countries like Tanzania?", options: ["Deindustrialization due to import competition", "Strong protection of infant industries automatically", "Increased self-sufficiency", "Elimination of foreign debt"], correct: 0 },
+    { text: "The term 'digital divide' refers to:", options: ["High internet speeds", "Inequality in access to information and communication technologies", "Digital voting systems", "Smartphone manufacturing"], correct: 1 },
+    { text: "One positive environmental outcome of globalization can be:", options: ["Global spread of renewable energy technologies", "Deforestation only", "Less environmental awareness", "Ban on all technologies"], correct: 0 },
+    { text: "International Monetary Fund (IMF) structural adjustment programs in Tanzania during the 1990s promoted:", options: ["Trade liberalization and privatization", "Complete nationalization", "Barter trade", "Isolation from world markets"], correct: 0 },
+    { text: "Which of the following is a recent technological advancement shaping global production?", options: ["Artificial Intelligence and automation", "Manual looms", "Abacus", "Caravans"], correct: 0 },
+    { text: "Globalization has contributed to the growth of tourism in Tanzania through:", options: ["Limited air travel", "Increased international connectivity and marketing of natural heritage (Serengeti, Zanzibar)", "Decreased foreign arrivals", "Ban on hotels"], correct: 1 },
+    { text: "Which organization sets global trade rules that affect Tanzania's export policies?", options: ["WTO", "WHO", "ILO", "UNESCO"], correct: 0 },
+    { text: "The concept 'glocalization' refers to:", options: ["Rejection of foreign products", "Adaptation of global products to local cultures", "Complete cultural replacement", "Local goods only"], correct: 1 },
+    { text: "Which of the following is an indicator of technological globalization in Tanzania?", options: ["Rapid growth of internet users and mobile broadband subscriptions", "Decrease in smartphone usage", "Collapse of digital infrastructure", "Ban on social media"], correct: 0 },
+    { text: "Brain drain, a challenge of globalization, impacts Tanzania by:", options: ["Loss of skilled professionals moving abroad", "Increase in local expertise", "No effect on healthcare", "Strengthening local industries only"], correct: 0 },
+    { text: "Tanzania's participation in global value chains is evident in the export of:", options: ["Gold, coffee, cashew nuts, and tourism services", "Only manufactured supercomputers", "Nuclear technology", "Spacecraft"], correct: 0 },
+    { text: "One way Tanzania can benefit from the 4th Industrial Revolution is:", options: ["Investing in digital skills and AI research hubs", "Ignoring technology", "Banning mobile phones", "Reducing education budget"], correct: 0 }
+  ];
+
+  // user answers array (store selected option index)
+  let userAnswers = new Array(questions.length).fill(-1);
+  let quizSubmitted = false;
+
+  // DOM elements
+  const mcqContainer = document.getElementById('mcqContainer');
+  const liveStat = document.getElementById('liveStat');
+  const submitBtn = document.getElementById('submitMcqBtn');
+  const resetBtn = document.getElementById('resetMcqBtn');
+  const mcqResultDiv = document.getElementById('mcqResult');
+
+  // Helper: update answer count display (before/after submit)
+  function updateLiveStat() {
+    if (!quizSubmitted) {
+      const answered = userAnswers.filter(a => a !== -1).length;
+      liveStat.innerText = `${answered} / 20 answered`;
+    } else {
+      const score = computeScore();
+      liveStat.innerText = `Score: ${score}/20 (submitted)`;
+    }
+  }
+
+  function computeScore() {
+    let score = 0;
+    for (let i = 0; i < questions.length; i++) {
+      if (userAnswers[i] === questions[i].correct) score++;
+    }
+    return score;
+  }
+
+  // render all MCQs with current state
+  function renderMCQs() {
+    mcqContainer.innerHTML = '';
+    questions.forEach((q, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question-item';
+      qDiv.dataset.qid = idx;
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.innerText = `${idx+1}. ${q.text}`;
+      qDiv.appendChild(qText);
+
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+      
+      q.options.forEach((opt, optIdx) => {
+        const label = document.createElement('label');
+        label.className = 'option-label';
+        if (userAnswers[idx] === optIdx) label.classList.add('selected');
+        
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `q${idx}`;
+        radio.value = optIdx;
+        radio.checked = (userAnswers[idx] === optIdx);
+        if (quizSubmitted) radio.disabled = true;
+        
+        radio.addEventListener('change', (e) => {
+          if (!quizSubmitted) {
+            userAnswers[idx] = parseInt(e.target.value);
+            // re-style selection
+            const allLabels = optionsDiv.querySelectorAll('.option-label');
+            allLabels.forEach((lbl, i) => {
+              if (i === optIdx) lbl.classList.add('selected');
+              else lbl.classList.remove('selected');
+            });
+            updateLiveStat();
+            // remove any existing feedback and add 'recorded' hint if not submitted
+            const existingFb = qDiv.querySelector('.feedback:not(.perm)');
+            if (existingFb) existingFb.remove();
+            const tempHint = document.createElement('div');
+            tempHint.className = 'feedback';
+            tempHint.style.color = '#3a7850';
+            tempHint.innerText = '✓ Answer saved';
+            qDiv.appendChild(tempHint);
+            setTimeout(() => { if(tempHint.parentNode) tempHint.remove(); }, 1200);
+          }
+        });
+        
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(` ${String.fromCharCode(65+optIdx)}. ${opt}`));
+        optionsDiv.appendChild(label);
+      });
+      
+      qDiv.appendChild(optionsDiv);
+      
+      // If quiz submitted, show correct/incorrect feedback
+      if (quizSubmitted) {
+        const isCorrect = (userAnswers[idx] === q.correct);
+        const fbSpan = document.createElement('div');
+        fbSpan.className = 'feedback';
+        fbSpan.style.fontWeight = '500';
+        if (userAnswers[idx] === -1) {
+          fbSpan.innerHTML = `❌ Not answered. Correct: ${q.options[q.correct]}`;
+          fbSpan.style.color = '#c0392b';
+        } else {
+          fbSpan.innerHTML = isCorrect ? '✅ Correct' : `❌ Incorrect. Correct answer: ${q.options[q.correct]}`;
+          fbSpan.style.color = isCorrect ? '#1f8a4c' : '#c44536';
+        }
+        qDiv.appendChild(fbSpan);
+      } else {
+        // optional hint if answered but not submitted
+        if (userAnswers[idx] !== -1) {
+          const noteSpan = document.createElement('div');
+          noteSpan.className = 'feedback';
+          noteSpan.style.color = '#5f8b54';
+          noteSpan.innerText = '✔ Selected';
+          qDiv.appendChild(noteSpan);
+        }
+      }
+      
+      mcqContainer.appendChild(qDiv);
+    });
+    updateLiveStat();
+  }
+
+  function submitQuiz() {
+    if (quizSubmitted) {
+      mcqResultDiv.innerHTML = '⚠️ Quiz already submitted. Use Reset to attempt again.';
+      return;
+    }
+    quizSubmitted = true;
+    const score = computeScore();
+    const totalAnswered = userAnswers.filter(a => a !== -1).length;
+    let gradeMsg = '';
+    if (score >= 18) gradeMsg = '🏅 Excellent! NECTA Distinction level.';
+    else if (score >= 15) gradeMsg = '🎓 Very good. Keep practicing for A grade.';
+    else if (score >= 12) gradeMsg = '📌 Good effort. Review weak areas in the syllabus.';
+    else gradeMsg = '📖 More revision needed — focus on Tanzania’s economic integration & technology impacts.';
+    
+    mcqResultDiv.innerHTML = `📊 Score: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%) | Answered: ${totalAnswered}/20. ${gradeMsg}`;
+    renderMCQs();  // re-render with feedback & disabled radios
+    updateLiveStat();
+  }
+  
+  function resetQuiz() {
+    quizSubmitted = false;
+    userAnswers = new Array(questions.length).fill(-1);
+    mcqResultDiv.innerHTML = '';
+    renderMCQs();
+    updateLiveStat();
+  }
+  
+  // event listeners
+  submitBtn.addEventListener('click', submitQuiz);
+  resetBtn.addEventListener('click', resetQuiz);
+  
+  // initial render
+  renderMCQs();
+</script>
+</body>
+</html>
